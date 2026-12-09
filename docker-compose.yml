@@ -257,13 +257,9 @@ services:
     container_name: node-exporter
     command:
       - '--path.rootfs=/host'
-      - '--path.procfs=/host/proc'
-      - '--path.sysfs=/host/sys'
-      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|run|var/lib/docker/.+|host)($$|/)'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|run|mnt|parent-distro|var/lib/docker/.+|host)($$|/)'
     pid: host
     volumes:
-      - /proc:/host/proc:ro
-      - /sys:/host/sys:ro
       # tanpa 'rslave': root mount WSL2 bukan shared mount
       - /:/host:ro
     networks: [monitoring]
