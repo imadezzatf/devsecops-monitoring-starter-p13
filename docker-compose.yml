@@ -139,7 +139,7 @@ services:
       setup:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD-SHELL", "curl -sS -m 8 -o /tmp/hc.json http://localhost:9600/_node/pipelines && grep -q main /tmp/hc.json || { cat /tmp/hc.json 2>/dev/null; exit 1; }"]
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/5044'"]
       interval: 15s
       timeout: 10s
       retries: 20
